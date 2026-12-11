@@ -1,0 +1,120 @@
+---
+// Zdjęcie z public/zdjecia/. Jeśli pliku jeszcze nie ma, pokazuje ramkę-zaślepkę
+// z opisem. Po wgraniu pliku i ponownym buildzie zdjęcie pojawia się samo.
+import { u, photoExists } from '../lib/url';
+
+interface Props {
+  file: string;
+  alt: string;
+  note: string; // opis dla zaślepki: co ma być na zdjęciu
+  eager?: boolean;
+  class?: string;
+  tint?: boolean;
+}
+const { file, alt, note, eager = false, class: cls = '', tint = false } = Astro.props;
+const exists = file ? photoExists(file) : false;
+---
+<div class:list={['photo', cls, { 'photo--tint': tint, 'photo--empty': !exists }]}>
+  {exists ? (
+    <img
+      src={u(`zdjecia/${file}`)}
+      alt={alt}
+      width="800"
+      height="600"
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'auto'}
+      decoding="async"
+    />
+  ) : (
+    <div class="photo__ph" role="img" aria-label={alt}>
+      <svg class="photo__drawing" viewBox="0 0 200 150" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
+        <g fill="none" stroke="currentColor" stroke-width="0.6">
+          <path d="M20 150V62l40-26 40 26v88M60 36V14m-6 8h12M100 62h80v88M20 62h80" />
+          <path d="M120 62l20-18 20 18" />
+          <rect x="44" y="70" width="32" height="20" />
+          <path d="M44 150v-30a16 16 0 0 1 32 0v30" />
+          <rect x="30" y="98" width="8" height="14" /><rect x="82" y="98" width="8" height="14" />
+          <rect x="114" y="76" width="10" height="16" /><rect x="135" y="76" width="10" height="16" /><rect x="156" y="76" width="10" height="16" />
+          <rect x="114" y="108" width="10" height="16" /><rect x="135" y="108" width="10" height="16" /><rect x="156" y="108" width="10" height="16" />
+          <path d="M10 150h180" stroke-width="0.9" />
+          <path d="M20 145h160M20 143v4M180 143v4" stroke-dasharray="2 2" />
+        </g>
+      </svg>
+      <span class="photo__label">
+        <span class="photo__file">zdjecia/{file}</span>
+        <span class="photo__note">{note}</span>
+      </span>
+    </div>
+  )}
+</div>
+
+<style>
+  .photo {
+    position: relative;
+    overflow: hidden;
+    background: var(--blue-wash);
+    isolation: isolate;
+  }
+  .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .photo--tint::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(28 74 135 / 0.08) 0%, rgb(20 54 101 / 0.32) 100%);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+  .photo__ph {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--s4);
+    color: var(--line-strong);
+    background:
+      linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 24px 24px,
+      var(--blue-wash);
+    background-blend-mode: normal;
+  }
+  .photo__ph::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(238 243 249 / 0.55), rgb(238 243 249 / 0.85));
+  }
+  .photo__drawing {
+    position: absolute;
+    inset: 12% 8% 0;
+    width: 84%;
+    height: 88%;
+    color: var(--blue-mid);
+    opacity: 0.55;
+  }
+  .photo__label {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    align-self: flex-start;
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    padding: 0.35rem 0.55rem;
+    max-width: 100%;
+  }
+  .photo__file {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--blue);
+  }
+  .photo__note {
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    color: var(--ink-soft);
+  }
+</style>

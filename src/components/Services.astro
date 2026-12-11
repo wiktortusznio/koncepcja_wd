@@ -1,0 +1,178 @@
+---
+import { site } from '../data/site';
+---
+<section class="section section--wash services" id="uslugi" aria-labelledby="services-title" lang="pl">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="kicker"><span class="kicker__num">02</span>Usługi</p>
+      <h2 id="services-title" class="h2">Kompleksowa konserwacja i rekonstrukcja obiektów zabytkowych</h2>
+      <p class="lead">Specjalizacje firmy – każda poparta realizacjami w Polsce lub w Niemczech.</p>
+    </header>
+
+    <ol class="spec">
+      {site.services.map((s, i) => (
+        <li class="spec__item reveal" style={`--d:${(i % 2) * 0.08}s`}>
+          <span class="spec__num">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3 class="spec__title">{s.title}</h3>
+            <p class="spec__text">{s.text}</p>
+            <p class="spec__ex"><span>Przykłady:</span> {s.examples}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="process reveal" aria-labelledby="process-title">
+      <div class="process__head">
+        <h3 id="process-title" class="process__title">Na każdym etapie</h3>
+        <p class="process__sub">W zależności od potrzeb inwestora przejmujemy:</p>
+      </div>
+      <ol class="axis">
+        {site.steps.map((s, i) => (
+          <li class="axis__step">
+            <span class="axis__node" aria-hidden="true">{i + 1}</span>
+            <h4 class="axis__title">{s.title}</h4>
+            <p class="axis__text">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="guarantee">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" d="M20 4 6 9v10c0 8.5 5.8 14.8 14 17 8.2-2.2 14-8.5 14-17V9L20 4Z"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.8" d="m13.5 20 4.5 4.5 8.5-9"/>
+        </svg>
+        <div>
+          <p class="guarantee__title">Gwarancja na wszystkie usługi i wyroby</p>
+          <p class="guarantee__text">Prace zawsze zgodne ze sztuką budowlaną i zaleceniami konserwatora.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .spec {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    border-top: 1px solid var(--line-strong);
+  }
+  .spec__item {
+    display: grid;
+    grid-template-columns: 2.75rem 1fr;
+    gap: var(--s3);
+    padding: var(--s5) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .spec__num {
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    color: var(--blue);
+    padding-top: 0.3rem;
+  }
+  .spec__title {
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+    font-variation-settings: 'wdth' 92;
+  }
+  .spec__text { margin-top: var(--s2); color: var(--ink-soft); }
+  .spec__ex {
+    margin-top: var(--s3);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .spec__ex span {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-right: 0.3em;
+  }
+
+  .process {
+    margin-top: clamp(3rem, 7vw, 5rem);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--r2);
+    padding: clamp(1.5rem, 4vw, 3rem);
+    box-shadow: var(--shadow);
+  }
+  .process__title { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem); font-variation-settings: 'wdth' 92; }
+  .process__sub { margin-top: var(--s2); color: var(--ink-soft); }
+
+  .axis {
+    list-style: none;
+    margin: var(--s6) 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+    position: relative;
+  }
+  /* Telefon: oś pionowa */
+  .axis__step {
+    position: relative;
+    padding: 0 0 var(--s5) 3.5rem;
+  }
+  .axis__step::before {
+    content: '';
+    position: absolute;
+    left: 1.2rem; top: 2.4rem; bottom: 0;
+    width: 1px;
+    background: var(--line-strong);
+  }
+  .axis__step:last-child { padding-bottom: 0; }
+  .axis__step:last-child::before { display: none; }
+  .axis__node {
+    position: absolute;
+    left: 0; top: 0;
+    display: grid;
+    place-items: center;
+    width: 2.4rem; height: 2.4rem;
+    border: 1.5px solid var(--blue);
+    border-radius: 50%;
+    background: var(--paper);
+    font-family: var(--mono);
+    font-weight: 500;
+    color: var(--blue);
+  }
+  .axis__title { font-size: 1.125rem; padding-top: 0.35rem; }
+  .axis__text { margin-top: var(--s1); font-size: 0.9375rem; color: var(--ink-soft); }
+
+  .guarantee {
+    display: flex;
+    gap: var(--s4);
+    align-items: center;
+    margin-top: var(--s6);
+    padding: var(--s5);
+    background: var(--blue);
+    color: #fff;
+    border-radius: var(--r2);
+  }
+  .guarantee svg { flex: none; width: 2.75rem; height: 2.75rem; }
+  .guarantee__title { font-weight: 650; font-size: 1.1875rem; line-height: 1.25; }
+  .guarantee__text { margin-top: var(--s1); font-size: 0.9375rem; color: #d7e3f3; }
+
+  @media (min-width: 860px) {
+    .spec { grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 5vw, 4.5rem); border-top: 0; }
+    .spec__item { border-top: 1px solid var(--line-strong); border-bottom: 0; padding: var(--s6) 0; }
+    .spec__item:last-child { grid-column: 1 / -1; }
+    .spec__item:last-child > div { max-width: 46rem; }
+  }
+  @media (min-width: 960px) {
+    .process { display: grid; grid-template-columns: 1fr; }
+    .axis { grid-template-columns: repeat(4, 1fr); gap: var(--s5); }
+    .axis__step { padding: 3.75rem 0 0 0; }
+    .axis__step::before {
+      left: 2.4rem; right: calc(-1 * var(--s5)); top: 1.2rem; bottom: auto;
+      width: auto; height: 1px;
+      display: block !important;
+    }
+    .axis__step:last-child::before {
+      right: 0;
+      background: repeating-linear-gradient(90deg, var(--line-strong) 0 4px, transparent 4px 8px);
+    }
+    .axis__title { padding-top: 0; }
+  }
+</style>

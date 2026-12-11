@@ -1,0 +1,240 @@
+---
+import { site } from '../data/site';
+import Photo from './Photo.astro';
+
+const projects = site.projectsPL;
+const catLabel = Object.fromEntries(site.categories.map((c) => [c.id, c.label]));
+---
+<section class="section projects" id="realizacje" aria-labelledby="projects-title" lang="pl">
+  <div class="wrap">
+    <header class="section-head projects__head reveal">
+      <div>
+        <p class="kicker"><span class="kicker__num">03</span>Realizacje w Polsce</p>
+        <h2 id="projects-title" class="h2">Ratusze, pałace, kościoły i budynki publiczne</h2>
+      </div>
+      <p class="lead">Wybrane obiekty spośród ponad 450 odnowionych. Realizacje w Polsce potwierdzają listy referencyjne.</p>
+    </header>
+
+    <div class="filter reveal" role="group" aria-label="Filtruj realizacje">
+      <button type="button" class="filter__btn" data-filter="all" aria-pressed="true">Wszystkie</button>
+      {site.categories.map((c) => (
+        <button type="button" class="filter__btn" data-filter={c.id} aria-pressed="false">{c.label}</button>
+      ))}
+    </div>
+    <p class="visually-hidden" aria-live="polite" data-status></p>
+
+    <ul class="grid" data-grid>
+      {projects.map((p) => (
+        <li
+          class:list={['card', { 'card--extra': !p.featured, 'card--nophoto': !p.photo }]}
+          data-cat={p.category}
+          data-featured={p.featured ? '1' : '0'}
+        >
+          <article>
+            {p.photo && (
+              <div class="card__media">
+                <Photo file={p.photo} alt={p.title} note={`${p.title}, ${p.place}`} class="card__photo" />
+                <span class="card__cat">{catLabel[p.category]}</span>
+              </div>
+            )}
+            <div class="card__body">
+              {!p.photo && <span class="card__cat card__cat--inline">{catLabel[p.category]}</span>}
+              <p class="card__place">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 14.5s5-4.6 5-8.5a5 5 0 0 0-10 0c0 3.9 5 8.5 5 8.5Z"/><circle cx="8" cy="6" r="1.7" fill="currentColor"/></svg>
+                {p.place}
+              </p>
+              <h3 class="card__title">{p.title}</h3>
+              {p.register && (
+                <p class="card__reg">
+                  <span class="tag"><span class="card__reg-k">Rejestr zabytków</span>{p.register}</span>
+                </p>
+              )}
+              <p class="card__scope">{p.scope}</p>
+              <div class="card__foot">
+                {p.value ? (
+                  <p class="card__value">
+                    <span class="card__value-k">{p.valueLabel}</span>
+                    <span class="card__value-v">{p.value}</span>
+                  </p>
+                ) : <span></span>}
+                <span class="tag tag--ref">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.2" d="M3.5 1.5h6l3 3v10h-9z M9.5 1.5v3h3 M5.5 8h5M5.5 10.5h5M5.5 13h3"/></svg>
+                  List referencyjny
+                </span>
+              </div>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+
+    <div class="more">
+      <button type="button" class="btn btn--ghost" data-more>
+        Pokaż wszystkie realizacje ({projects.length})
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const grid = document.querySelector<HTMLElement>('[data-grid]');
+  const cards = Array.from(grid?.querySelectorAll<HTMLElement>('.card') ?? []);
+  const btns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+  const more = document.querySelector<HTMLButtonElement>('[data-more]');
+  const status = document.querySelector<HTMLElement>('[data-status]');
+  let cat = 'all';
+  let expanded = false;
+
+  const render = () => {
+    let shown = 0;
+    cards.forEach((c) => {
+      const vis = cat === 'all' ? expanded || c.dataset.featured === '1' : c.dataset.cat === cat;
+      c.hidden = !vis;
+      if (vis) shown++;
+    });
+    if (more) more.hidden = cat !== 'all' || expanded;
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === cat)));
+    if (status) status.textContent = `Pokazano realizacje: ${shown}`;
+  };
+  btns.forEach((b) => b.addEventListener('click', () => { cat = b.dataset.filter || 'all'; render(); }));
+  more?.addEventListener('click', () => { expanded = true; render(); });
+  grid?.classList.add('is-ready');
+  render();
+</script>
+
+<style>
+  .projects__head { display: grid; gap: var(--s4); align-items: end; }
+  @media (min-width: 960px) {
+    .projects__head { grid-template-columns: 1.2fr 1fr; gap: var(--s7); }
+    .projects__head .lead { margin-top: 0; }
+  }
+
+  .filter {
+    display: flex;
+    gap: var(--s2);
+    overflow-x: auto;
+    padding-bottom: var(--s2);
+    margin: 0 calc(-1 * var(--gutter)) var(--s5);
+    padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .filter::-webkit-scrollbar { display: none; }
+  .filter__btn {
+    flex: none;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+  }
+  .filter__btn:hover { border-color: var(--blue); color: var(--blue); }
+  .filter__btn[aria-pressed='true'] { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s5);
+  }
+  .card[hidden] { display: none; }
+  .card article {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--r2);
+    overflow: hidden;
+    transition: box-shadow 0.3s var(--ease), transform 0.3s var(--ease), border-color 0.3s var(--ease);
+  }
+  .card article:hover { box-shadow: var(--shadow-lift); transform: translateY(-3px); border-color: var(--line-strong); }
+  .card__media { position: relative; }
+  :global(.card__photo) { aspect-ratio: 3 / 2; }
+  :global(.card__photo img) { transition: transform 0.6s var(--ease); }
+  .card article:hover :global(.card__photo img) { transform: scale(1.035); }
+  .card__cat {
+    position: absolute;
+    left: var(--s3); bottom: var(--s3);
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--blue);
+    color: #fff;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--r1);
+  }
+  .card__cat--inline { position: static; align-self: flex-start; margin-bottom: var(--s3); }
+  .card--nophoto article { border-top: 3px solid var(--blue); }
+
+  .card__body { display: flex; flex-direction: column; flex: 1; padding: var(--s5); }
+  .card__place {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--blue);
+  }
+  .card__place svg { width: 0.95rem; height: 0.95rem; }
+  .card__title {
+    margin-top: var(--s2);
+    font-size: 1.3125rem;
+    line-height: 1.2;
+    font-variation-settings: 'wdth' 92;
+  }
+  .card__reg { margin-top: var(--s3); }
+  .card__reg .tag { white-space: normal; }
+  .card__reg-k {
+    color: var(--ink-soft);
+    padding-right: 0.45em;
+    margin-right: 0.1em;
+    border-right: 1px solid var(--line-strong);
+  }
+  .card__scope { margin-top: var(--s3); font-size: 0.9375rem; color: var(--ink-soft); }
+  .card__foot {
+    margin-top: auto;
+    padding-top: var(--s5);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--s3);
+  }
+  .card__value { display: flex; flex-direction: column; }
+  .card__value-k {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .card__value-v {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    font-variation-settings: 'wdth' 85;
+    color: var(--blue);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .tag--ref svg { width: 0.9rem; height: 0.9rem; }
+  .tag--ref { background: var(--blue-wash); border-color: var(--blue-tint); }
+
+  .more { display: flex; justify-content: center; margin-top: var(--s6); }
+  .more .btn[hidden] { display: none; }
+
+  @media (min-width: 700px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 1100px) {
+    .grid { grid-template-columns: repeat(3, 1fr); gap: var(--s6) var(--s5); }
+  }
+</style>
