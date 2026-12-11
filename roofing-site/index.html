@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ridgeline Roofing</title>
+<meta name="claude:search" content="A single-page marketing website for a fictional roofing company, Ridgeline. Near-black blocks, a spring-green accent and square-cornered cards with large photography, monospace labels, scrolling testimonial marquees, a bento grid, blog cards and an FAQ accordion. Similar to a modern contractor or home-services landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#0D0D0D;--el:#262626;--g:#2BD47D;--gl:#34F491;--gd:#115532;--gx:#082B19;--pg:#FAFAFA;--sl:#EDEDED;--td:#D9D9D9;--mu:#4D4D4D;--w:1240px;--sp:140px;--sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0;border-radius:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--pg);color:var(--ink);font:500 16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+h2{font-size:clamp(30px,4vw,40px);font-weight:600;line-height:1.12;letter-spacing:-.03em}
+h3{font-weight:600;letter-spacing:-.02em;line-height:1.25}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+section{padding:var(--sp) 0}
+.mono{font:400 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.skip{position:absolute;left:-999px;top:8px;background:var(--g);color:var(--ink);padding:10px 14px;z-index:99}
+.skip:focus{left:8px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:stretch;height:52px;font-weight:600;font-size:15px;transition:none}
+.btn span{display:flex;align-items:center;padding:0 24px;background:var(--g);color:var(--ink);transition:background .25s,color .25s}
+.btn i{display:grid;place-items:center;width:52px;background:var(--ink);color:var(--g);transition:background .25s,color .25s}
+.btn i svg{width:20px;height:20px}
+.btn:hover span{background:var(--ink);color:var(--g)}
+.btn:hover i{background:var(--g);color:var(--ink)}
+.btn.dk span{background:var(--ink);color:#fff}
+.btn.dk i{background:var(--g);color:var(--ink)}
+.btn.dk:hover span{background:var(--g);color:var(--ink)}
+.btn.dk:hover i{background:var(--ink);color:#fff}
+.btn.sm{height:44px}.btn.sm span{padding:0 18px;font-size:14px}.btn.sm i{width:44px}
+
+/* eyebrow */
+.eb{display:inline-flex;align-items:center;gap:8px;background:var(--sl);border-radius:10px;padding:6px 12px;font-size:13px;font-weight:600;margin-bottom:20px}
+.eb::before{content:"";width:6px;height:6px;background:var(--ink)}
+.ctr{text-align:center}
+
+/* photo slots with fallback texture */
+.ph{position:relative;overflow:hidden;background:#1d1f1e}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.ph::before{content:"";position:absolute;inset:0}
+.t-shingle::before{background:repeating-linear-gradient(0deg,#151615 0 3px,transparent 3px 34px),repeating-linear-gradient(90deg,#2a2c2b 0 46px,#232524 46px 48px),#262827;background-blend-mode:normal}
+.t-shingle::before{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.35)),repeating-linear-gradient(0deg,#111 0 3px,transparent 3px 30px),repeating-linear-gradient(90deg,#2d302e 0 44px,#1a1c1b 44px 46px)}
+.t-metal::before{background:linear-gradient(100deg,rgba(255,255,255,.12),rgba(0,0,0,.4)),repeating-linear-gradient(90deg,#3a3f3d 0 4px,#2a2e2c 4px 40px,#4a504d 40px 42px)}
+.t-tile::before{background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.45)),radial-gradient(circle at 50% 0,#6b3a2a 0 18px,#4c2a1f 19px 22px,transparent 23px) 0 0/40px 26px,#3b2219}
+.t-storm::before{background:radial-gradient(120% 80% at 70% 10%,#5c6670,#262b30 60%,#121416)}
+.t-house::before{background:linear-gradient(180deg,#8fb6d8 0 45%,#2b2f2d 45%)}
+.t-house::after{content:"";position:absolute;left:18%;right:18%;top:22%;bottom:12%;background:linear-gradient(180deg,#3a3d3c 0 40%,#e9e6df 40%);clip-path:polygon(50% 0,100% 38%,100% 100%,0 100%,0 38%)}
+.t-ware::before{background:linear-gradient(180deg,#a7c2d8 0 35%,#585e5c 35% 80%,#2b2e2d 80%),repeating-linear-gradient(90deg,transparent 0 30px,rgba(0,0,0,.2) 30px 32px)}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(250,250,250,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(13,13,13,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.logo{font-size:24px;font-weight:600;letter-spacing:-.05em;display:inline-flex;align-items:flex-start}
+.logo sup{font-size:.62em;line-height:1;margin-left:1px;color:var(--ink);top:0;position:relative}
+.nav ul{display:flex;gap:36px;list-style:none;margin:0;padding:0;font-size:15px}
+.nav ul a{position:relative;padding:6px 0}
+.nav ul a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--g);transition:right .3s}
+.nav ul a:hover::after{right:0}
+.burger{display:none;width:48px;height:48px;background:var(--ink);color:#fff;place-items:center}
+.burger svg{width:22px;height:22px}
+.panel{display:none}
+@media(max-width:900px){
+ .nav ul,.nav>.btn{display:none}
+ .burger{display:grid}
+ .panel{display:block;position:absolute;left:0;right:0;top:100%;background:var(--pg);border-bottom:1px solid rgba(13,13,13,.1);max-height:0;overflow:hidden;transition:max-height .4s ease}
+ .panel.open{max-height:420px}
+ .panel nav{padding:8px 24px 28px;display:grid;gap:4px}
+ .panel nav a:not(.btn){font-size:22px;font-weight:600;padding:12px 0;border-bottom:1px solid rgba(13,13,13,.08)}
+ .panel .btn{margin-top:18px;width:max-content}
+}
+
+/* hero */
+.hero{position:relative;min-height:90vh;display:flex;flex-direction:column;color:#fff;padding:0;overflow:hidden}
+.hero>.ph{position:absolute;inset:0}
+.hero .ph::before{background:linear-gradient(180deg,#5d8fc2 0 55%,#2a2d2c 55%)}
+.hero .ph::after{content:"";position:absolute;left:-10%;right:-10%;top:30%;bottom:0;background:repeating-linear-gradient(0deg,#141514 0 3px,transparent 3px 30px),repeating-linear-gradient(90deg,#2f3231 0 44px,#1c1e1d 44px 46px);clip-path:polygon(0 70%,55% 0,100% 40%,100% 100%,0 100%)}
+.hero .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,13,13,.92) 0%,rgba(13,13,13,.7) 40%,rgba(13,13,13,.15) 75%),linear-gradient(0deg,rgba(13,13,13,.75),transparent 30%)}
+.hero .wrap{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:64px;align-items:center;padding-top:96px;padding-bottom:64px;width:100%}
+.pill{display:inline-flex;align-items:center;gap:10px;background:rgba(13,13,13,.7);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:8px 14px;font-size:13px;margin-bottom:28px}
+.pill b{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px rgba(43,212,125,.2)}
+h1{font-size:clamp(42px,6vw,72px);font-weight:500;letter-spacing:-.04em;line-height:1.05;margin-bottom:24px}
+.hero p.lead{color:var(--td);max-width:500px;font-size:17px;margin-bottom:36px}
+.glass{display:grid;gap:14px}
+.gc{background:rgba(13,13,13,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1);padding:22px 24px;display:grid;grid-template-columns:40px 1fr;gap:16px}
+.gc .ic{width:40px;height:40px;display:grid;place-items:center;background:rgba(43,212,125,.14);color:var(--g)}
+.gc .ic svg{width:20px;height:20px}
+.gc h3{font-size:17px;margin-bottom:4px}
+.gc p{font-size:14px;color:var(--td);line-height:1.5}
+.mq{position:relative;border-top:1px solid rgba(255,255,255,.1);padding:26px 0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mq .row{display:flex;gap:72px;width:max-content;animation:slide 40s linear infinite}
+.logoph{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.3);font-size:22px;font-weight:600;letter-spacing:-.03em;white-space:nowrap}
+.logoph svg{width:26px;height:26px}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes slideR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:40px;padding-top:64px}}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about .ph{aspect-ratio:4/4.4}
+.stats{position:absolute;left:24px;right:24px;bottom:24px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:rgba(13,13,13,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;padding:22px 24px;border:1px solid rgba(255,255,255,.08)}
+.stat .n{font-size:clamp(40px,4.5vw,56px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.stat .n em{font-style:normal;color:var(--g)}
+.stat p{color:var(--td);font-size:14px;margin-top:10px;line-height:1.4}
+.about p.body{color:var(--mu);margin:20px 0 36px;max-width:520px}
+@media(max-width:900px){.about .wrap{grid-template-columns:1fr;gap:48px}}
+
+/* services */
+.svc{background:var(--sl)}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:end;margin-bottom:56px}
+.split h2{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.04em;line-height:1.05}
+.split p{color:var(--mu);margin-bottom:28px;max-width:440px}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:var(--ink);color:#fff;display:grid;grid-template-columns:1fr 1fr;min-height:320px}
+.card .ph{min-height:240px}
+.card:hover .ph img{transform:scale(1.05)}
+.tile{position:absolute;left:16px;bottom:16px;width:48px;height:48px;display:grid;place-items:center;background:rgba(13,13,13,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);color:var(--g)}
+.tile svg{width:22px;height:22px}
+.card .tx{padding:28px;display:flex;flex-direction:column}
+.card h3{font-size:20px;margin-bottom:12px}
+.card p{color:#a6a6a6;font-size:15px;line-height:1.6}
+.card .tag{margin-top:auto;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);color:var(--g)}
+.card p{margin-bottom:24px}
+@media(max-width:1000px){.sgrid{grid-template-columns:1fr}.split{grid-template-columns:1fr;gap:24px}}
+@media(max-width:560px){.card{grid-template-columns:1fr}}
+
+/* why */
+.why h2{margin-bottom:56px}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.b{background:var(--ink);color:#fff;position:relative;overflow:hidden;min-height:400px}
+.b1{grid-column:span 5;background:linear-gradient(135deg,var(--gx) 0%,var(--gd) 30%,var(--g) 75%,var(--gl) 100%);padding:36px;display:flex;flex-direction:column;justify-content:space-between;min-height:460px}
+.big{font-size:clamp(96px,12vw,168px);font-weight:600;letter-spacing:-.06em;line-height:.85}
+.b1 .bt{position:relative;z-index:1;max-width:300px}
+.b1 h3,.b3 h3,.b4 h3{font-size:24px;margin-bottom:8px}
+.b1 p{color:rgba(255,255,255,.85);font-size:15px}
+.cert{position:absolute;right:-24px;top:90px;width:210px;background:#FAFAFA;color:var(--ink);padding:18px;transform:rotate(12deg);box-shadow:0 30px 60px rgba(8,43,25,.45);border:6px solid #fff;outline:1px solid rgba(13,13,13,.1);outline-offset:-12px}
+.cert .mono{color:var(--gd);font-size:10px}
+.cert b{display:block;font-size:17px;letter-spacing:-.02em;margin:8px 0 12px}
+.cert i{display:block;height:5px;background:#e3e3e3;margin-bottom:6px}
+.cert i:nth-of-type(2){width:80%}.cert i:nth-of-type(3){width:60%}
+.cert .seal{position:absolute;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:var(--g);display:grid;place-items:center}
+.cert .seal svg{width:20px;height:20px}
+.b2{grid-column:span 7;display:grid;grid-template-columns:1fr 1fr}
+.b2 .ph{min-height:260px}
+.b2 .tx{padding:36px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.b2 ul{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.b2 li{display:grid;grid-template-columns:28px 1fr;gap:14px;font-size:16px;line-height:1.4}
+.b2 li span{color:#a6a6a6;display:block;font-size:14px;margin-top:4px}
+.ck{width:28px;height:28px;border-radius:50%;background:var(--g);color:var(--ink);display:grid;place-items:center}
+.ck svg{width:15px;height:15px}
+.b3{grid-column:span 7;padding:36px;display:flex;flex-direction:column;justify-content:space-between}
+.b3::after{content:"";position:absolute;inset:0 0 0 45%;background:repeating-linear-gradient(115deg,transparent 0 18px,rgba(43,212,125,.16) 18px 20px),linear-gradient(90deg,transparent,rgba(43,212,125,.28));-webkit-mask:linear-gradient(90deg,transparent,#000 70%);mask:linear-gradient(90deg,transparent,#000 70%);pointer-events:none}
+.b3 .big em{font-style:normal;color:var(--g)}
+.b3 .bt,.b3 .big{position:relative;z-index:1}
+.b3 p,.b4 p{color:#a6a6a6;font-size:15px;max-width:380px}
+.b4{grid-column:span 5;padding:36px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.badge{width:180px;height:180px;color:var(--g)}
+.badge text{font:400 10.5px var(--mono);letter-spacing:2.6px;fill:var(--td)}
+@media(max-width:1000px){.b1,.b2,.b3,.b4{grid-column:span 12}}
+@media(max-width:560px){.b2{grid-template-columns:1fr}.cert{width:160px;right:-30px;top:120px}}
+
+/* reviews */
+.rev{overflow:hidden;background:var(--sl)}
+.rev h2{margin-bottom:72px}
+.tilt{transform:rotate(-3deg);width:112%;margin-left:-6%;display:grid;gap:20px}
+.track{overflow:hidden}
+.track .row{display:flex;gap:20px;width:max-content;animation:slide 60s linear infinite}
+.track.r .row{animation-name:slideR}
+.track:hover .row{animation-play-state:paused}
+.rc{width:400px;background:var(--ink);color:#fff;padding:28px;flex:none}
+.rc header{position:static;background:none;border:0;backdrop-filter:none;display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:15px;color:var(--ink);flex:none}
+.rc .who{flex:1}
+.rc .who b{display:block;font-weight:600;font-size:15px}
+.rc .who .mono{color:#8c8c8c;font-size:11px}
+.stars{display:flex;gap:2px;color:var(--g)}
+.stars svg{width:14px;height:14px;fill:currentColor}
+.rc p{color:var(--td);font-size:15px;line-height:1.6}
+@media(max-width:560px){.rc{width:310px}}
+
+/* blog */
+.bhead{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:56px;flex-wrap:wrap}
+.bhead p{color:var(--mu);max-width:520px;margin-top:16px}
+.blog-g{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:1fr 1fr;gap:20px}
+.post{background:#fff;border:1px solid rgba(13,13,13,.08);display:grid}
+.post .ph{min-height:200px}
+.post:hover .ph img{transform:scale(1.05)}
+.post .tx{padding:24px 26px;display:flex;flex-direction:column;gap:12px}
+.post .date{align-self:flex-start;background:var(--sl);border-radius:10px;padding:5px 10px;color:var(--mu);font-size:11px}
+.post h3{font-size:20px}
+.post .more{margin-top:auto;display:inline-flex;gap:8px;align-items:center;font-weight:600;font-size:15px}
+.post .more b{display:inline-block;color:var(--gd);transition:transform .3s}
+.post:hover .more b,.post .more:focus-visible b{transform:translateX(6px)}
+.post.f{grid-row:span 2;grid-template-rows:minmax(320px,1fr) auto}
+.post.f h3{font-size:28px;letter-spacing:-.03em}
+.post.s{grid-template-columns:.9fr 1.1fr}
+@media(max-width:900px){.blog-g{grid-template-columns:1fr;grid-template-rows:none}.post.f{grid-row:auto;grid-template-rows:280px auto}}
+@media(max-width:560px){.post.s{grid-template-columns:1fr}}
+
+/* faq */
+.faq h2{margin-bottom:56px}
+.faqs{display:grid;gap:12px;max-width:960px;margin:0 auto}
+.q{background:var(--ink);color:#fff}
+.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 30px;text-align:left;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.q .pm{width:20px;height:20px;position:relative;flex:none;transition:transform .35s ease}
+.q .pm::before,.q .pm::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;background:var(--g)}
+.q .pm::after{transform:rotate(90deg)}
+.q.open .pm{transform:rotate(45deg)}
+.q .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.q.open .a{grid-template-rows:1fr}
+.q .a>div{overflow:hidden}
+.q .a p{padding:0 30px 28px;color:#a6a6a6;max-width:760px}
+
+/* footer */
+footer{background:var(--ink);color:#fff;padding:120px 0 40px}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:64px}
+.fl .wm{font-size:clamp(56px,8vw,100px);font-weight:600;letter-spacing:-.06em;line-height:1;display:flex;align-items:flex-start}
+.fl .wm svg{width:.5em;height:.5em;margin-left:4px;margin-top:.08em;color:var(--g)}
+.fl>p{color:#a6a6a6;margin:20px 0 28px;max-width:360px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--el);border-radius:10px;padding:9px 14px;font-size:14px;color:var(--td);transition:background .2s}
+.chip:hover{background:#333}
+.chip svg{width:16px;height:16px;color:var(--g);flex:none}
+footer h4{margin:0 0 20px;font-size:13px;color:var(--g)}
+.cl{display:grid;gap:10px;justify-items:start}
+.cl .chip{padding:12px 16px}
+.pages{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;list-style:none;margin:0;padding:0}
+.pages a{color:var(--td);font-size:15px}
+.pages a:hover{color:var(--g)}
+.bar{margin-top:96px;padding-top:28px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#8c8c8c;font-size:14px}
+@media(max-width:1000px){.fg{grid-template-columns:1fr 1fr}.fl{grid-column:1/-1}}
+@media(max-width:600px){.fg{grid-template-columns:1fr}:root{--sp:96px}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease-out,transform .6s ease-out;transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .rv{opacity:1;transform:none;transition:none}
+ .mq .row,.track .row{animation:none}
+ .track{overflow-x:auto}
+ *{transition-duration:0s!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#top" aria-label="Ridgeline home">ridgeline<sup>©</sup></a>
+  <nav aria-label="Primary"><ul>
+   <li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#blog">Blog</a></li><li><a href="#contact">Contact</a></li>
+  </ul></nav>
+  <a class="btn sm" href="#contact"><span>Get in touch</span><i data-i="arrow"></i></a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="panel" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ </div>
+ <div class="panel" id="panel">
+  <nav aria-label="Mobile">
+   <a href="#about">About</a><a href="#services">Services</a><a href="#blog">Blog</a><a href="#contact">Contact</a>
+   <a class="btn" href="#contact"><span>Get in touch</span><i data-i="arrow"></i></a>
+  </nav>
+ </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-label="Introduction">
+ <div class="ph"><img src="https://images.unsplash.com/photo-1632759145351-1d592919f522?auto=format&fit=crop&w=2000&q=80" alt="Two roofers in harnesses laying shingles on a steep roof under a clear blue sky"></div>
+ <div class="scrim"></div>
+ <div class="wrap">
+  <div>
+   <div class="pill rv"><b></b>Free roof inspections</div>
+   <h1 class="rv">Protecting what<br>matters most,<br>one roof at a time.</h1>
+   <p class="lead rv">Ridgeline repairs, replaces and maintains roofs for homes and commercial buildings. Licensed crews, honest quotes and workmanship we put our name on.</p>
+   <div class="rv"><a class="btn" href="#contact"><span>Book a free inspection</span><i data-i="arrow"></i></a></div>
+  </div>
+  <div class="glass" data-stagger>
+   <div class="gc rv"><div class="ic" data-i="storm"></div><div><h3>Storm Damage Response</h3><p>Emergency tarping within 24 hours and help with every step of your insurance claim.</p></div></div>
+   <div class="gc rv"><div class="ic" data-i="shield"></div><div><h3>Licensed &amp; Insured</h3><p>Fully bonded crews, manufacturer-certified installs and written warranties on every job.</p></div></div>
+   <div class="gc rv"><div class="ic" data-i="star"></div><div><h3>5-Star Rated Service</h3><p>Clear timelines, tidy job sites and a project lead who answers the phone.</p></div></div>
+  </div>
+ </div>
+ <div class="mq" aria-hidden="true"><div class="row" id="logos"></div></div>
+</section>
+
+<section class="about" id="about">
+ <div class="wrap">
+  <div class="ph t-shingle rv">
+   <img src="https://images.unsplash.com/photo-1635424710928-0544e8512eae?auto=format&fit=crop&w=1200&q=80" alt="Close-up of a roofer nailing new asphalt shingles">
+   <div class="stats">
+    <div class="stat"><div class="n"><span data-count="15">0</span><em>+</em></div><p>Years of<br>experience</p></div>
+    <div class="stat"><div class="n"><span data-count="900">0</span><em>+</em></div><p>Roofs repaired<br>&amp; replaced</p></div>
+   </div>
+  </div>
+  <div>
+   <div class="eb rv">About</div>
+   <h2 class="rv">A local roofing crew<br>built on straight answers.</h2>
+   <p class="body rv">We started with one truck and a simple rule: tell homeowners exactly what their roof needs, and nothing more. Fifteen years on, that rule still guides every inspection, quote and install, from a single leaking flashing to a full commercial re-roof.</p>
+   <div class="rv"><a class="btn dk" href="#why"><span>About us</span><i data-i="arrow"></i></a></div>
+  </div>
+ </div>
+</section>
+
+<section class="svc" id="services">
+ <div class="wrap">
+  <div class="split">
+   <div><div class="eb rv">Services</div><h2 class="rv">Every roof, every material,<br>one accountable team.</h2></div>
+   <div><p class="rv">Shingle, tile, metal or flat membrane: our crews handle repairs, full replacements and ongoing maintenance, with one project lead from first visit to final cleanup.</p><div class="rv"><a class="btn dk" href="#contact"><span>All services</span><i data-i="arrow"></i></a></div></div>
+  </div>
+  <div class="sgrid" id="svcs" data-stagger></div>
+ </div>
+</section>
+
+<section class="why" id="why">
+ <div class="wrap">
+  <div class="ctr"><div class="eb rv">Why Us</div><h2 class="rv">Roofing you only<br>have to think about once.</h2></div>
+  <div class="bento">
+   <div class="b b1 rv">
+    <div class="big">10y</div>
+    <div class="cert" aria-hidden="true"><div class="mono">Certificate of warranty</div><b>Workmanship Guarantee</b><i></i><i></i><i></i><div class="seal" data-i="check"></div></div>
+    <div class="bt"><h3>10-year workmanship warranty</h3><p>If our install fails, we fix it at no cost. In writing, transferable to the next owner.</p></div>
+   </div>
+   <div class="b b2 rv">
+    <div class="ph t-metal"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80" alt="Roofing crew in safety gear working on a building"></div>
+    <div class="tx">
+     <ul>
+      <li><div class="ck" data-i="check"></div><div>Licensed, bonded &amp; insured<span>Full liability and workers' comp cover.</span></div></li>
+      <li><div class="ck" data-i="check"></div><div>15+ years on local roofs<span>We know the weather and the building codes.</span></div></li>
+      <li><div class="ck" data-i="check"></div><div>900+ roofs completed<span>Residential and commercial, every material.</span></div></li>
+     </ul>
+     <div><a class="btn sm" href="#contact"><span>Get in touch</span><i data-i="arrow"></i></a></div>
+    </div>
+   </div>
+   <div class="b b3 rv">
+    <div class="big">98<em>%</em></div>
+    <div class="bt"><h3>Customer satisfaction</h3><p>Of clients surveyed after their project say they would hire us again or recommend us to a neighbour.</p></div>
+   </div>
+   <div class="b b4 rv">
+    <svg class="badge" viewBox="0 0 180 180" aria-hidden="true">
+     <defs><path id="cp" d="M90,90 m-66,0 a66,66 0 1,1 132,0 a66,66 0 1,1 -132,0"/></defs>
+     <circle cx="90" cy="90" r="88" fill="none" stroke="currentColor" stroke-width="1"/>
+     <circle cx="90" cy="90" r="52" fill="#262626" stroke="currentColor" stroke-width="1"/>
+     <text><textPath href="#cp">CERTIFIED • MASTER ROOFER • CERTIFIED • MASTER ROOFER •</textPath></text>
+     <path d="M66 98 L90 74 L114 98" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square"/>
+     <path d="M74 98v14h32V98" fill="none" stroke="currentColor" stroke-width="3"/>
+    </svg>
+    <div><h3>Manufacturer-certified installers</h3><p>Certified installs unlock extended manufacturer warranties on shingles, membranes and metal systems.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="rev" id="reviews">
+ <div class="wrap ctr"><div class="eb rv">Reviews</div><h2 class="rv">What homeowners and<br>property managers say.</h2></div>
+ <div class="tilt" aria-label="Customer testimonials">
+  <div class="track" id="t1"></div>
+  <div class="track r" id="t2" aria-hidden="true"></div>
+ </div>
+</section>
+
+<section class="blog" id="blog">
+ <div class="wrap">
+  <div class="bhead">
+   <div><div class="eb rv">Blog</div><h2 class="rv">Roof advice from the crew.</h2><p class="rv">Practical guides on maintenance, materials and insurance, written by the people who climb the ladders.</p></div>
+   <div class="rv"><a class="btn dk" href="#blog"><span>View all posts</span><i data-i="arrow"></i></a></div>
+  </div>
+  <div class="blog-g" id="posts" data-stagger></div>
+ </div>
+</section>
+
+<section class="faq" id="faq">
+ <div class="wrap">
+  <div class="ctr"><div class="eb rv">FAQ</div><h2 class="rv">Questions we hear<br>on every inspection.</h2></div>
+  <div class="faqs" id="faqs" data-stagger></div>
+ </div>
+</section>
+</main>
+
+<footer id="contact">
+ <div class="wrap">
+  <div class="fg">
+   <div class="fl">
+    <div class="wm">ridgeline<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M26 14.5a8 8 0 1 0 0 11" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></div>
+    <p>Roof repair, replacement and storm response<br>for homes and commercial buildings.</p>
+    <div class="chips">
+     <a class="chip" href="#contact"><i data-i="ig"></i>Instagram</a>
+     <a class="chip" href="#contact"><i data-i="in"></i>LinkedIn</a>
+     <a class="chip" href="#contact"><i data-i="fb"></i>Facebook</a>
+    </div>
+    <a class="btn" href="#top"><span>Get in touch</span><i data-i="arrow"></i></a>
+   </div>
+   <div>
+    <h4 class="mono">Our Contact</h4>
+    <div class="cl">
+     <span class="chip"><i data-i="pin"></i>1420 Foundry Lane, Suite 3</span>
+     <span class="chip"><i data-i="phone"></i>(555) 018-4422</span>
+     <span class="chip"><i data-i="mail"></i>hello@ridgeline-roofing.example</span>
+    </div>
+   </div>
+   <div>
+    <h4 class="mono">Pages</h4>
+    <ul class="pages">
+     <li><a href="#top">Home</a></li><li><a href="#reviews">Reviews</a></li>
+     <li><a href="#about">About</a></li><li><a href="#blog">Blog</a></li>
+     <li><a href="#services">Services</a></li><li><a href="#faq">FAQ</a></li>
+     <li><a href="#why">Why us</a></li><li><a href="#contact">Contact</a></li>
+    </ul>
+   </div>
+  </div>
+  <div class="bar"><span>© 2026 Ridgeline Roofing. All rights reserved.</span><span>Concept site · sample company, copy and figures</span></div>
+ </div>
+</footer>
+
+<script>
+{
+const U=id=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=1100&q=80`;
+const I={
+ arrow:'<path d="M7 17 17 7M8 7h9v9"/>',
+ storm:'<path d="M17.5 17H18a4 4 0 0 0 0-8h-1.3A7 7 0 1 0 4 15.3"/><path d="m13 11-3 5h4l-3 5"/>',
+ shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+ star:'<path d="m12 2 3.1 6.3 6.9 1-5 4.8 1.2 6.9-6.2-3.2-6.2 3.2L7 14.1 2 9.3l6.9-1z"/>',
+ wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
+ home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ ware:'<path d="M3 21V8l9-5 9 5v13"/><path d="M7 21v-8h10v8M7 17h10"/>',
+ check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+ pin:'<path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+ phone:'<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14"/><path d="m3 7 9 6 9-6"/>',
+ ig:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5"/>',
+ in:'<rect x="3" y="3" width="18" height="18"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>',
+ fb:'<path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h2.5l.5-4h-3V7.5a.5.5 0 0 1 .5-.5H16V3z"/>'
+};
+const svg=(k,w=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+
+// client logo placeholders
+const L=[['Northfield','home'],['Halvorsen','ware'],['Brookline PM','shield'],['Cedarworks','wrench'],['Summit Living','star'],['Oakmont','home'],['Linden Group','ware']];
+const lh=L.map(([n,k])=>`<div class="logoph">${svg(k,1.8)}${n}</div>`).join('');
+document.getElementById('logos').innerHTML=lh+lh;
+
+// services
+const S=[
+ ['Storm Damage &amp; Insurance','storm','storm damage','photo-1527482797697-8795b05a13fe','t-storm','Dark storm clouds over a row of suburban homes','Fast emergency tarping, a documented damage report and direct support with your insurer so the claim reflects the real cost of repair.'],
+ ['Roof Repair','wrench','residential','photo-1599809275671-b5942cabc7a2','t-shingle','Roofer replacing damaged asphalt shingles','Leaks, missing shingles, cracked tiles, failed flashing and worn seals, fixed properly the first time with materials that match.'],
+ ['Roof Replacement','home','residential','photo-1570129477492-45c003edd2be','t-house','Suburban house with a newly installed dark shingle roof','Full tear-off and replacement in asphalt, clay tile or standing-seam metal, usually completed in one to three days.'],
+ ['Flat &amp; Commercial Roofing','ware','commercial','photo-1586528116311-ad8dd3c8310d','t-ware','Large warehouse with a flat membrane roof','TPO, EPDM and modified bitumen systems for warehouses, retail and multi-family buildings, with scheduled maintenance plans.']
+];
+document.getElementById('svcs').innerHTML=S.map(([t,k,tag,id,tx,alt,d])=>`<article class="card rv"><div class="ph ${tx}"><img loading="lazy" src="${U(id)}" alt="${alt}"><div class="tile">${svg(k)}</div></div><div class="tx"><h3>${t}</h3><p>${d}</p><div class="tag mono">${tag}</div></div></article>`).join('');
+
+// reviews
+const C=['#2BD47D','#34F491','#D9D9D9','#9ee6bf','#ffffff','#7fe0ad'];
+const R=[
+ ['Hannah Mercer','Homeowner · Maple Heights','After the hailstorm they had a tarp on our roof the same evening and walked us through the whole insurance claim. The new roof went on in two days.'],
+ ['David Okafor','Property manager · Harbor District','We run eleven buildings and Ridgeline is the only roofer who sends photos and a written report after every maintenance visit. It makes budgeting simple.'],
+ ['Priya Nair','Homeowner · Cedar Park','Two other companies told us we needed a full replacement. Ridgeline fixed the flashing for a fraction of the price and it has been dry for three winters.'],
+ ['Tom Lindqvist','Facilities lead · Westbrook','Our warehouse membrane was patched in a dozen places. They replaced it over a long weekend without stopping operations. Clean site every evening.'],
+ ['Grace Alvarez','Homeowner · Oak Hollow','Clear quote, no surprises, and the crew protected our garden like it was their own. The project lead picked up every single time I called.'],
+ ['Marcus Bell','HOA board · Riverside','They re-roofed 24 townhouses on schedule and handled every resident question politely. The board has already booked them for phase two.']
+];
+const st=Array(5).fill(svg('star',0)).join('');
+const card=([n,r,q],i)=>`<figure class="rc" style="margin:0"><header><div class="av" style="background:${C[i%6]}">${n.split(' ').map(w=>w[0]).join('')}</div><figcaption class="who"><b>${n}</b><span class="mono">${r}</span></figcaption><div class="stars" role="img" aria-label="5 out of 5 stars">${st}</div></header><p>“${q}”</p></figure>`;
+const rowA=R.map(card).join(''),rowB=[...R.slice(3),...R.slice(0,3)].map((x,i)=>card(x,i+3)).join('');
+document.getElementById('t1').innerHTML=`<div class="row">${rowA}<div style="display:contents" aria-hidden="true">${rowA}</div></div>`;
+document.getElementById('t2').innerHTML=`<div class="row">${rowB}${rowB}</div>`;
+
+// blog
+const P=[
+ ['f','12 Nov 2026','How to tell if your roof needs repair or full replacement','photo-1600585154340-be6161a56a0c','t-house','Modern suburban home with a dark pitched roof'],
+ ['s','28 Oct 2026','What to do in the first 48 hours after storm damage','photo-1605276374104-dee2a0ed3cd6','t-storm','Lightning over a dark neighbourhood at night'],
+ ['s','09 Oct 2026','Metal, tile or shingle: choosing a roof for your climate','photo-1558036117-15d82a90b9b1','t-tile','Terracotta tile roof on a residential house']
+];
+document.getElementById('posts').innerHTML=P.map(([c,d,t,id,tx,alt])=>`<article class="post ${c} rv"><div class="ph ${tx}"><img loading="lazy" src="${U(id)}" alt="${alt}"></div><div class="tx"><span class="date mono">${d}</span><h3>${t}</h3><a class="more" href="#blog">Read more <b aria-hidden="true">→</b></a></div></article>`).join('');
+
+// faq
+const F=[
+ ['How much does a roof inspection cost?','Nothing. Inspections are free and come with a photo report showing exactly what we found, whether or not you hire us.'],
+ ['Will my insurance cover storm damage?','Most homeowner policies cover sudden storm, wind and hail damage. We document the damage, meet your adjuster on site and supply an itemised estimate so the claim is complete.'],
+ ['How long does a full roof replacement take?','A typical home takes one to three days depending on size, pitch and material. Commercial projects are scheduled in phases to keep your building operating.'],
+ ['Do you offer financing or payment plans?','Yes. We offer flexible payment plans on replacements, and we never ask for full payment before the work is finished and you have signed off.']
+];
+document.getElementById('faqs').innerHTML=F.map(([q,a],i)=>`<div class="q rv${i?'':' open'}"><h3 style="margin:0"><button aria-expanded="${!i}" aria-controls="fa${i}" id="fq${i}">${q}<span class="pm" aria-hidden="true"></span></button></h3><div class="a" id="fa${i}" role="region" aria-labelledby="fq${i}"><div><p>${a}</p></div></div></div>`).join('');
+document.getElementById('faqs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.closest('.q'),o=q.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+
+// icons
+document.querySelectorAll('[data-i]').forEach(el=>{el.innerHTML=svg(el.dataset.i,el.classList.contains('ck')?3:2)});
+
+// broken images fall back to the texture behind them
+document.querySelectorAll('.ph img').forEach(img=>{const k=()=>img.remove();if(img.complete&&!img.naturalWidth)k();else img.addEventListener('error',k)});
+
+// mobile nav
+const bg=document.getElementById('burger'),pn=document.getElementById('panel');
+bg.addEventListener('click',()=>{const o=pn.classList.toggle('open');bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Close menu':'Open menu')});
+pn.addEventListener('click',e=>{if(e.target.closest('a')){pn.classList.remove('open');bg.setAttribute('aria-expanded',false)}});
+
+// reveals + counters
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('[data-stagger]').forEach(g=>[...g.querySelectorAll(':scope>.rv')].forEach((el,i)=>el.style.setProperty('--d',i*0.1+'s')));
+const count=el=>{const n=+el.dataset.count;if(reduce){el.textContent=n;return}const t0=performance.now();const f=t=>{const p=Math.min((t-t0)/1600,1);el.textContent=Math.round(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+if(reduce||!('IntersectionObserver' in window)){document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));document.querySelectorAll('[data-count]').forEach(count)}
+else{
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+ document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+ const co=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){count(e.target);co.unobserve(e.target)}}),{threshold:.6});
+ document.querySelectorAll('[data-count]').forEach(e=>co.observe(e));
+}
+}
+</script>
+</body>
+</html>
