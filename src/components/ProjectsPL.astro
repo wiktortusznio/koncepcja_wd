@@ -33,7 +33,7 @@ const catLabel = Object.fromEntries(site.categories.map((c) => [c.id, c.label]))
           <article>
             {p.photo && (
               <div class="card__media">
-                <Photo file={p.photo} alt={p.title} note={`${p.title}, ${p.place}`} class="card__photo" />
+                <Photo file={p.photo} focus={p.focus} zoom={"zoom" in p ? p.zoom : 1} alt={p.title} note={`${p.title}, ${p.place}`} class="card__photo" />
                 <span class="card__cat">{catLabel[p.category]}</span>
               </div>
             )}
