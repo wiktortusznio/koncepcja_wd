@@ -10,8 +10,11 @@ interface Props {
   eager?: boolean;
   class?: string;
   tint?: boolean;
+  focus?: string; // object-position, np. '50% 20%' – który fragment zdjęcia pokazać
+  zoom?: number; // lekkie powiększenie, np. by wyciąć datę z aparatu w rogu
 }
-const { file, alt, note, eager = false, class: cls = '', tint = false } = Astro.props;
+const { file, alt, note, eager = false, class: cls = '', tint = false, focus = '', zoom = 1 } = Astro.props;
+const style = [focus && `object-position:${focus}`, zoom !== 1 && `scale:${zoom};transform-origin:${focus || '50% 50%'}`].filter(Boolean).join(';') || undefined;
 const exists = file ? photoExists(file) : false;
 ---
 <div class:list={['photo', cls, { 'photo--tint': tint, 'photo--empty': !exists }]}>
@@ -24,6 +27,7 @@ const exists = file ? photoExists(file) : false;
       loading={eager ? 'eager' : 'lazy'}
       fetchpriority={eager ? 'high' : 'auto'}
       decoding="async"
+      style={style}
     />
   ) : (
     <div class="photo__ph" role="img" aria-label={alt}>

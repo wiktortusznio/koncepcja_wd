@@ -1,15 +1,18 @@
 ---
 import { site, type Lang } from '../data/site';
-import { u } from '../lib/url';
+import { u, photoExists } from '../lib/url';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const logoImg = photoExists('wro-bud-logo-web.png');
 const year = new Date().getFullYear();
 ---
 <footer class="footer" lang="pl">
   <div class="wrap">
     <div class="footer__top">
       <a class="footer__logo" href={lang === 'de' ? u('de/') : u('')}>
-        <span>WROBUD</span><span>ZABYTKI</span>
+        {logoImg
+          ? <img class="footer__img" src={u('zdjecia/wro-bud-logo-web.png')} alt="WROBUD ZABYTKI" width="220" height="128" loading="lazy" />
+          : <><span>WROBUD</span><span>ZABYTKI</span></>}
       </a>
       <p class="footer__tagline">Konserwacja i rekonstrukcja obiektów zabytkowych.<br />Doświadczenie od 1991 roku.</p>
     </div>
@@ -58,6 +61,7 @@ const year = new Date().getFullYear();
   .footer__logo { display: inline-flex; flex-direction: column; line-height: 1; color: var(--blue) !important; text-decoration: none !important; }
   .footer__logo span:first-child { font-size: 1.75rem; font-weight: 800; font-variation-settings: 'wdth' 112; letter-spacing: 0.02em; }
   .footer__logo span:last-child { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.55em; margin-top: 0.35rem; padding-top: 0.3rem; border-top: 1px solid currentColor; align-self: flex-start; }
+  .footer__img { height: 4.5rem; width: auto; }
   .footer__tagline { max-width: 40ch; }
   .footer__cols { display: grid; gap: var(--s6); padding-block: var(--s6); }
   .footer__h { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); margin-bottom: var(--s2); }

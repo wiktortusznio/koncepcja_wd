@@ -9,7 +9,7 @@ const a = t[lang].about;
 <section class="section about" id="o-firmie" aria-labelledby="about-title">
   <div class="wrap about__grid">
     <div class="about__media reveal">
-      <Photo file="o-firmie.jpg" alt={a.photoAlt} note="Dowolne zdjęcie z realizacji" class="about__photo" />
+      <Photo file="o-firmie.jpg" focus="100% 25%" zoom={1.2} alt={a.photoAlt} note="Dowolne zdjęcie z realizacji" class="about__photo" />
       <ol class="timeline">
         {a.timeline.map((it) => (
           <li>
@@ -99,6 +99,6 @@ const a = t[lang].about;
   @media (min-width: 960px) {
     .about__grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: start; }
     .about__media { position: sticky; top: 7rem; max-width: 34rem; }
-    :global(.about__photo) { aspect-ratio: 4 / 5; }
+    :global(.about__photo) { aspect-ratio: 1 / 1; }
   }
 </style>

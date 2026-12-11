@@ -1,11 +1,12 @@
 ---
 import { site, t, type Lang } from '../data/site';
-import { u } from '../lib/url';
+import { u, photoExists } from '../lib/url';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const n = t[lang].nav;
 const hq = site.offices[0];
+const logoImg = photoExists('wro-bud-logo-web.png');
 const home = lang === 'de' ? u('de/') : u('');
 const links = [
   { href: '#o-firmie', label: n.about },
@@ -30,8 +31,14 @@ const links = [
 <header class="nav" data-nav>
   <div class="wrap nav__in">
     <a class="logo" href={home} aria-label={`${site.shortName} – ${lang === 'de' ? 'Startseite' : 'strona główna'}`}>
-      <span class="logo__a">WROBUD</span>
-      <span class="logo__b">ZABYTKI</span>
+      {logoImg ? (
+        <img class="logo__img" src={u('zdjecia/wro-bud-logo-web.png')} alt="WROBUD ZABYTKI" width="220" height="128" />
+      ) : (
+        <>
+          <span class="logo__a">WROBUD</span>
+          <span class="logo__b">ZABYTKI</span>
+        </>
+      )}
     </a>
 
     <nav class="nav__links" id="menu" aria-label={lang === 'de' ? 'Hauptmenü' : 'Menu główne'}>
@@ -120,6 +127,7 @@ const links = [
     line-height: 1;
     padding-block: var(--s2);
   }
+  .logo__img { height: 2.9rem; width: auto; }
   .logo__a {
     font-size: 1.35rem;
     font-weight: 800;
@@ -200,6 +208,7 @@ const links = [
     }
     .nav__links ul a:hover::after { right: 0; }
     .logo__a { font-size: 1.55rem; }
+    .logo__img { height: 3.75rem; }
   }
 
   /* Pasek „Zadzwoń” na telefonie – zawsze pod ręką */

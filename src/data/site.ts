@@ -103,6 +103,8 @@ export const site = {
       value: '1 143 504,14 zł',
       valueLabel: 'Wartość robót',
       photo: 'krzyzowice.jpg',
+      focus: '50% 0%',
+      zoom: 1.15,
       featured: true,
     },
     {
@@ -114,6 +116,7 @@ export const site = {
       value: '',
       valueLabel: '',
       photo: 'swiebodzice.jpg',
+      focus: '50% 22%',
       featured: true,
     },
     {
@@ -125,6 +128,7 @@ export const site = {
       value: '',
       valueLabel: '',
       photo: 'gryfow.jpg',
+      focus: '50% 30%',
       featured: true,
     },
     {
@@ -136,6 +140,7 @@ export const site = {
       value: '',
       valueLabel: '',
       photo: 'jelenia-gora.jpg',
+      focus: '50% 50%',
       featured: true,
     },
     {
@@ -147,17 +152,8 @@ export const site = {
       value: '348 598,08 zł',
       valueLabel: 'Wartość robót brutto',
       photo: 'legnickie-pole.jpg',
-      featured: true,
-    },
-    {
-      title: 'Budynek przy ul. Roosevelta 5A',
-      place: 'Wrocław',
-      category: 'publiczne',
-      register: 'Wrocław nr 402/WM',
-      scope: 'Rewitalizacja budynku na obiekt kulturalny, elewacja z wystrojem sztukatorskim.',
-      value: '',
-      valueLabel: '',
-      photo: 'roosevelta.jpg',
+      focus: '50% 0%',
+      zoom: 1.15,
       featured: true,
     },
     {
@@ -169,6 +165,20 @@ export const site = {
       value: '523 426,01 zł',
       valueLabel: 'Wartość robót',
       photo: 'lukasinskiego.jpg',
+      focus: '50% 0%',
+      zoom: 1.15,
+      featured: true,
+    },
+    {
+      title: 'Budynek przy ul. Roosevelta 5A',
+      place: 'Wrocław',
+      category: 'publiczne',
+      register: 'Wrocław nr 402/WM',
+      scope: 'Rewitalizacja budynku na obiekt kulturalny, elewacja z wystrojem sztukatorskim.',
+      value: '',
+      valueLabel: '',
+      photo: '',
+      focus: '',
       featured: false,
     },
     {
@@ -180,6 +190,7 @@ export const site = {
       value: '',
       valueLabel: '',
       photo: '',
+      focus: '',
       featured: false,
     },
     {
@@ -191,6 +202,7 @@ export const site = {
       value: '',
       valueLabel: '',
       photo: '',
+      focus: '',
       featured: false,
     },
     {
@@ -202,6 +214,7 @@ export const site = {
       value: '',
       valueLabel: '',
       photo: '',
+      focus: '',
       featured: false,
     },
   ],

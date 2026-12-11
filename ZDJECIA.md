@@ -17,12 +17,16 @@ Zdjęcia z obecnej strony są małe, dlatego:
 | `gryfow.jpg` | Realizacje – karta | 3:2 | Ratusz w Gryfowie Śląskim |
 | `jelenia-gora.jpg` | Realizacje – karta | 3:2 | Barokowe kaplice nagrobne w Jeleniej Górze |
 | `legnickie-pole.jpg` | Realizacje – karta | 3:2 | Legnickie Pole, DPS budynek nr 7 |
-| `roosevelta.jpg` | Realizacje – karta | 3:2 | Wrocław, ul. Roosevelta 5A |
-| `lukasinskiego.jpg` | Realizacje – karta (widoczna po „Pokaż wszystkie” / filtr Kamienice) | 3:2 | Wrocław, ul. Łukasińskiego 4 |
+| `lukasinskiego.jpg` | Realizacje – karta | 3:2 | Wrocław, ul. Łukasińskiego 4 |
 | `o-firmie.jpg` | Sekcja O firmie | 4:3 na telefonie, 4:5 na komputerze | Dowolne zdjęcie z realizacji (najlepiej detal: sztukateria, piaskowiec) |
 
 Format: JPG. Jeśli któreś zdjęcie ma szerokość poniżej ok. 500 px, lepiej dać je w `o-firmie.jpg` lub na kartę niż do hero.
 
 Uwaga: to prawdziwe zdjęcia realizacji firmy – nie zastępujemy ich obrazami generowanymi (AI),
 bo pokazywałyby obiekty, których firma nie odnawiała.
-Realizacje bez zdjęć (Grębocice, Zgorzelec, budynek administracyjny we Wrocławiu) mają karty tekstowe.
+Realizacje bez zdjęć (Roosevelta 5A, Grębocice, Zgorzelec, budynek administracyjny we Wrocławiu) mają karty tekstowe.
+
+## Stan
+Wszystkie zdjęcia z tabeli są wgrane. Logo: `wro-bud-logo.png` (oryginał) oraz `wro-bud-logo-web.png`
+(ta sama grafika z usuniętym jasnym tłem – używana w nawigacji i stopce).
+Daty z aparatu w rogach zdjęć są ukryte przez kadrowanie (ustawienia `focus`/`zoom` w `src/data/site.ts`).
