@@ -1,0 +1,104 @@
+---
+import { t, type Lang } from '../data/site';
+import Photo from './Photo.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const a = t[lang].about;
+---
+<section class="section about" id="o-firmie" aria-labelledby="about-title">
+  <div class="wrap about__grid">
+    <div class="about__media reveal">
+      <Photo file="o-firmie.jpg" alt={a.photoAlt} note="Dowolne zdjęcie z realizacji" class="about__photo" />
+      <ol class="timeline">
+        {a.timeline.map((it) => (
+          <li>
+            <span class="timeline__year">{it.year}</span>
+            <span class="timeline__text">{it.text}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="about__text reveal" style="--d:.1s">
+      <p class="kicker"><span class="kicker__num">01</span>{a.kicker}</p>
+      <h2 id="about-title" class="h2">{a.title}</h2>
+      <div class="about__body">
+        <p class="about__first">{a.p1}</p>
+        <p>{a.p2}</p>
+        <p>{a.p3}</p>
+      </div>
+      <ul class="about__points">
+        {a.points.map((p) => (
+          <li>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>
+            {p}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__grid { display: grid; gap: clamp(2rem, 5vw, 5rem); }
+  :global(.about__photo) { aspect-ratio: 4 / 3; border-radius: var(--r2); }
+  .about__body { display: grid; gap: var(--s4); margin-top: var(--s5); color: var(--ink-soft); max-width: 62ch; }
+  .about__first { color: var(--ink); font-size: 1.125rem; }
+  .about__points {
+    list-style: none;
+    margin: var(--s6) 0 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .about__points li {
+    display: flex;
+    gap: var(--s3);
+    align-items: flex-start;
+    padding: var(--s3) 0;
+    border-bottom: 1px solid var(--line);
+    font-weight: 500;
+  }
+  .about__points svg { flex: none; width: 1.25rem; height: 1.25rem; margin-top: 0.15rem; color: var(--blue); }
+
+  .timeline {
+    list-style: none;
+    margin: var(--s5) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; top: 0.42rem;
+    height: 1px;
+    background: var(--line-strong);
+  }
+  .timeline li { position: relative; padding-top: var(--s5); padding-right: var(--s3); }
+  .timeline li::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 0.85rem; height: 0.85rem;
+    border: 1.5px solid var(--blue);
+    background: var(--paper);
+    border-radius: 50%;
+  }
+  .timeline li:last-child::before { background: var(--blue); }
+  .timeline__year {
+    display: block;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--blue);
+    font-variation-settings: 'wdth' 88;
+  }
+  .timeline__text { display: block; font-size: 0.8125rem; line-height: 1.4; color: var(--ink-soft); margin-top: 2px; }
+
+  @media (min-width: 960px) {
+    .about__grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: start; }
+    .about__media { position: sticky; top: 7rem; max-width: 34rem; }
+    :global(.about__photo) { aspect-ratio: 4 / 5; }
+  }
+</style>

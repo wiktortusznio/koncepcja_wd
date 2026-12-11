@@ -1,0 +1,39 @@
+---
+import { t, type Lang } from '../data/site';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Facts from './Facts.astro';
+import About from './About.astro';
+import Services from './Services.astro';
+import ProjectsPL from './ProjectsPL.astro';
+import ProjectsDE from './ProjectsDE.astro';
+import Audience from './Audience.astro';
+import Contact from './Contact.astro';
+import Footer from './Footer.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Header lang={lang} />
+<main id="tresc">
+  <Hero lang={lang} />
+  <Facts />
+  <About lang={lang} />
+  {lang === 'de' && (
+    <aside class="de-note" lang="de">
+      <div class="wrap"><p><strong>Hinweis zum Entwurf:</strong> {t.de.deNote}</p></div>
+    </aside>
+  )}
+  <Services />
+  <ProjectsPL />
+  <ProjectsDE />
+  <Audience />
+  <Contact />
+</main>
+<Footer lang={lang} />
+
+<style>
+  .de-note { background: var(--paper); border-top: 1px dashed var(--line-strong); }
+  .de-note p { padding-block: var(--s5); font-size: 0.9375rem; color: var(--ink-soft); max-width: 70ch; }
+  .de-note strong { color: var(--blue); }
+</style>

@@ -1,0 +1,128 @@
+---
+import { site, t, type Lang } from '../data/site';
+import Photo from './Photo.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const h = t[lang].hero;
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <p class="hero__eyebrow">
+        <span class="hero__eyebrow-line" aria-hidden="true"></span>{h.eyebrow}
+      </p>
+      <h1 id="hero-title" class="hero__title">
+        {h.title}
+        <span class="hero__accent">{h.titleAccent}</span>
+      </h1>
+      <p class="hero__lead">{h.lead}</p>
+      <div class="hero__ctas">
+        <a class="btn" href="#realizacje">
+          {h.ctaProjects}
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 10h11m-4-4 4 4-4 4"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="#kontakt">{h.ctaQuote}</a>
+      </div>
+    </div>
+
+    <figure class="hero__figure">
+      <span class="hero__corner hero__corner--tl" aria-hidden="true"></span>
+      <span class="hero__corner hero__corner--br" aria-hidden="true"></span>
+      <Photo
+        file="hero.jpg"
+        alt={h.photoAlt}
+        note="Najlepsze zdjęcie ratusza lub elewacji"
+        eager
+        tint
+        class="hero__photo"
+      />
+    </figure>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-block: clamp(1.25rem, 4vw, 4.5rem) clamp(2.5rem, 6vw, 5rem);
+    background:
+      linear-gradient(90deg, var(--blue-wash) 1px, transparent 1px) 0 0 / calc(100% / 12) 100%;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero__grid {
+    display: grid;
+    gap: clamp(1.5rem, 4vw, 4rem);
+  }
+  .hero__figure { order: -1; margin: 0; position: relative; }
+  :global(.hero__photo) {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--r2);
+    box-shadow: var(--shadow);
+  }
+  .hero__corner {
+    position: absolute;
+    width: 22px; height: 22px;
+    border-color: var(--blue);
+    border-style: solid;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .hero__corner--tl { top: -7px; left: -7px; border-width: 1.5px 0 0 1.5px; }
+  .hero__corner--br { bottom: -7px; right: -7px; border-width: 0 1.5px 1.5px 0; }
+
+  .hero__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: var(--s4);
+  }
+  .hero__eyebrow-line { width: 2rem; height: 1px; background: currentColor; }
+  .hero__title {
+    font-size: clamp(2.1rem, 1.3rem + 3.6vw, 3.9rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    font-variation-settings: 'wdth' 88;
+    color: var(--ink);
+  }
+  .hero__accent {
+    display: block;
+    margin-top: 0.15em;
+    font-size: 0.82em;
+    font-weight: 500;
+    color: var(--blue);
+  }
+  .hero__lead {
+    margin-top: var(--s5);
+    font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+    color: var(--ink-soft);
+    max-width: 52ch;
+  }
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s3);
+    margin-top: var(--s6);
+  }
+  @media (max-width: 479px) {
+    .hero__ctas .btn { flex: 1 1 100%; }
+  }
+
+  @media (min-width: 960px) {
+    .hero__grid {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      align-items: center;
+    }
+    .hero__figure { order: 0; max-width: 40rem; justify-self: end; width: 100%; }
+    :global(.hero__photo) { aspect-ratio: 5 / 6; }
+  }
+  @media (min-width: 1200px) {
+    :global(.hero__photo) { aspect-ratio: 1 / 1; }
+  }
+</style>

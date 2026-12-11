@@ -1,0 +1,76 @@
+---
+import { site, type Lang } from '../data/site';
+import { u } from '../lib/url';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="footer" lang="pl">
+  <div class="wrap">
+    <div class="footer__top">
+      <a class="footer__logo" href={lang === 'de' ? u('de/') : u('')}>
+        <span>WROBUD</span><span>ZABYTKI</span>
+      </a>
+      <p class="footer__tagline">Konserwacja i rekonstrukcja obiektów zabytkowych.<br />Doświadczenie od 1991 roku.</p>
+    </div>
+    <div class="footer__cols">
+      {site.offices.map((o) => (
+        <div>
+          <p class="footer__h">{o.label.pl}</p>
+          <p class="footer__company">{o.company}</p>
+          <p>{o.street}, {o.postal} {o.city}</p>
+          <p><a href={o.phoneHref}>{o.phone}</a></p>
+          {o.email && <p><a href={`mailto:${o.email}`}>{o.email}</a></p>}
+        </div>
+      ))}
+      <div>
+        <p class="footer__h">Na stronie</p>
+        <ul class="footer__links">
+          <li><a href="#o-firmie">O firmie</a></li>
+          <li><a href="#uslugi">Usługi</a></li>
+          <li><a href="#realizacje">Realizacje w Polsce</a></li>
+          <li><a href="#niemcy">Realizacje w Niemczech</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© {year} {site.name}</p>
+      <p class="footer__concept">
+        {site.concept.text}
+        <a href={site.concept.url} rel="noopener">witrynownia.com</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--paper);
+    border-top: 3px solid var(--blue);
+    padding-block: var(--s8) var(--s6);
+    font-size: 0.9375rem;
+    color: var(--ink-soft);
+  }
+  .footer a { color: var(--ink); text-decoration: none; }
+  .footer a:hover { color: var(--blue); text-decoration: underline; }
+  .footer__top { display: grid; gap: var(--s4); padding-bottom: var(--s6); border-bottom: 1px solid var(--line); }
+  .footer__logo { display: inline-flex; flex-direction: column; line-height: 1; color: var(--blue) !important; text-decoration: none !important; }
+  .footer__logo span:first-child { font-size: 1.75rem; font-weight: 800; font-variation-settings: 'wdth' 112; letter-spacing: 0.02em; }
+  .footer__logo span:last-child { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.55em; margin-top: 0.35rem; padding-top: 0.3rem; border-top: 1px solid currentColor; align-self: flex-start; }
+  .footer__tagline { max-width: 40ch; }
+  .footer__cols { display: grid; gap: var(--s6); padding-block: var(--s6); }
+  .footer__h { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); margin-bottom: var(--s2); }
+  .footer__company { color: var(--ink); font-weight: 600; }
+  .footer__links { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s1); }
+  .footer__bottom { display: grid; gap: var(--s3); padding-top: var(--s5); border-top: 1px solid var(--line); font-size: 0.8125rem; }
+  .footer__concept { padding: var(--s3) var(--s4); background: var(--blue-wash); border-radius: var(--r2); }
+  .footer__concept a { color: var(--blue); font-weight: 600; }
+  @media (min-width: 760px) {
+    .footer__top { grid-template-columns: 1fr 1fr; align-items: end; }
+    .footer__tagline { justify-self: end; text-align: right; }
+    .footer__cols { grid-template-columns: repeat(3, 1fr); }
+    .footer__bottom { grid-template-columns: auto 1fr; align-items: center; gap: var(--s6); }
+    .footer__concept { justify-self: end; }
+  }
+</style>

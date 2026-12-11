@@ -1,0 +1,237 @@
+---
+import { site, t, type Lang } from '../data/site';
+import { u } from '../lib/url';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const n = t[lang].nav;
+const hq = site.offices[0];
+const home = lang === 'de' ? u('de/') : u('');
+const links = [
+  { href: '#o-firmie', label: n.about },
+  { href: '#uslugi', label: n.services },
+  { href: '#realizacje', label: n.projects },
+  { href: '#kontakt', label: n.contact },
+];
+---
+<div class="concept" role="note">
+  <div class="wrap concept__in">
+    <span class="concept__dot" aria-hidden="true"></span>
+    <p lang="pl">
+      {site.concept.text}
+      <a href={site.concept.url} rel="noopener">witrynownia.com</a>
+      {lang === 'de' && <span class="concept__de" lang="de"> {site.concept.textDe}</span>}
+    </p>
+  </div>
+</div>
+
+<a class="skip-link" href="#tresc">{lang === 'de' ? 'Zum Inhalt springen' : 'Przejdź do treści'}</a>
+
+<header class="nav" data-nav>
+  <div class="wrap nav__in">
+    <a class="logo" href={home} aria-label={`${site.shortName} – ${lang === 'de' ? 'Startseite' : 'strona główna'}`}>
+      <span class="logo__a">WROBUD</span>
+      <span class="logo__b">ZABYTKI</span>
+    </a>
+
+    <nav class="nav__links" id="menu" aria-label={lang === 'de' ? 'Hauptmenü' : 'Menu główne'}>
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+      <a class="btn nav__cta-m" href="#kontakt">{n.cta}</a>
+      <a class="nav__phone-m" href={hq.phoneHref}>{hq.phone}</a>
+    </nav>
+
+    <div class="nav__side">
+      <div class="lang" aria-label={lang === 'de' ? 'Sprache' : 'Język'}>
+        <a href={u('')} hreflang="pl" lang="pl" aria-current={lang === 'pl' ? 'true' : undefined}>PL</a>
+        <span aria-hidden="true">|</span>
+        <a href={u('de/')} hreflang="de" lang="de" aria-current={lang === 'de' ? 'true' : undefined}>DE</a>
+      </div>
+      <a class="btn nav__cta" href="#kontakt">{n.cta}</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" data-toggle>
+        <span class="nav__bars" aria-hidden="true"><span></span><span></span></span>
+        <span class="visually-hidden">{n.menu}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="callbar" aria-label={lang === 'de' ? 'Schnellkontakt' : 'Szybki kontakt'}>
+  <a class="callbar__call" href={hq.phoneHref}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>
+    {n.call}
+  </a>
+  <a class="callbar__quote" href="#kontakt">{n.cta}</a>
+</div>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  const btn = document.querySelector<HTMLButtonElement>('[data-toggle]');
+  const close = () => { nav?.classList.remove('is-open'); btn?.setAttribute('aria-expanded', 'false'); };
+  btn?.addEventListener('click', () => {
+    const open = !nav?.classList.contains('is-open');
+    nav?.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  nav?.querySelectorAll('#menu a').forEach((a) => a.addEventListener('click', close));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  // Cień pod nawigacją po przewinięciu
+  const onScroll = () => nav?.classList.toggle('is-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+</script>
+
+<style>
+  .concept {
+    background: var(--blue-wash);
+    border-bottom: 1px solid var(--line);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+  .concept__in { display: flex; gap: var(--s3); align-items: baseline; padding-block: 0.5rem; }
+  .concept__dot {
+    flex: none;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--blue);
+    transform: translateY(-1px);
+  }
+  .concept a { font-weight: 600; white-space: nowrap; }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(255 255 255 / 0.94);
+    backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--line);
+    transition: box-shadow 0.25s var(--ease);
+  }
+  .nav.is-scrolled { box-shadow: 0 6px 20px -14px rgb(20 40 70 / 0.35); }
+  .nav__in { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-height: 4rem; }
+
+  .logo {
+    display: inline-flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--blue);
+    line-height: 1;
+    padding-block: var(--s2);
+  }
+  .logo__a {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    font-variation-settings: 'wdth' 112;
+  }
+  .logo__b {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.52em;
+    margin-top: 0.3rem;
+    padding-top: 0.28rem;
+    border-top: 1px solid currentColor;
+    color: var(--blue-dark);
+  }
+
+  .nav__links ul { list-style: none; margin: 0; padding: 0; }
+  .nav__links a { text-decoration: none; color: var(--ink); font-weight: 500; }
+  .nav__links ul a:hover { color: var(--blue); }
+
+  .nav__side { display: flex; align-items: center; gap: var(--s4); }
+  .lang { display: flex; align-items: center; gap: 0.35rem; font-family: var(--mono); font-size: 0.8125rem; color: var(--line-strong); }
+  .lang a { color: var(--ink-soft); text-decoration: none; padding: 0.4rem 0.2rem; }
+  .lang a[aria-current] { color: var(--blue); font-weight: 500; text-decoration: underline; text-underline-offset: 0.35em; }
+
+  .nav__toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem; height: 2.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r2);
+    background: var(--paper);
+    cursor: pointer;
+  }
+  .nav__bars { display: grid; gap: 6px; width: 20px; }
+  .nav__bars span { display: block; height: 1.5px; background: var(--ink); transition: transform 0.25s var(--ease); }
+  .nav.is-open .nav__bars span:first-child { transform: translateY(3.75px) rotate(45deg); }
+  .nav.is-open .nav__bars span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+
+  .nav__cta { display: none; }
+
+  /* Menu mobilne */
+  @media (max-width: 959px) {
+    .nav__links {
+      display: none;
+      position: absolute;
+      left: 0; right: 0; top: 100%;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: var(--s3) var(--gutter) var(--s6);
+      box-shadow: 0 20px 30px -20px rgb(20 40 70 / 0.3);
+    }
+    .nav.is-open .nav__links { display: block; }
+    .nav__links ul a {
+      display: block;
+      padding: 0.9rem 0;
+      font-size: 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .nav__cta-m { width: 100%; margin-top: var(--s5); }
+    .nav__phone-m { display: block; text-align: center; margin-top: var(--s4); font-family: var(--mono); color: var(--blue) !important; }
+  }
+
+  @media (min-width: 960px) {
+    .nav__in { min-height: 4.75rem; }
+    .nav__toggle, .nav__cta-m, .nav__phone-m { display: none; }
+    .nav__cta { display: inline-flex; min-height: 2.75rem; padding-block: 0.55rem; }
+    .nav__links ul { display: flex; gap: clamp(1.25rem, 2.4vw, 2.25rem); }
+    .nav__links ul a { position: relative; padding-block: 0.5rem; }
+    .nav__links ul a::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 100%; bottom: 0.2rem;
+      height: 1.5px;
+      background: var(--blue);
+      transition: right 0.25s var(--ease);
+    }
+    .nav__links ul a:hover::after { right: 0; }
+    .logo__a { font-size: 1.55rem; }
+  }
+
+  /* Pasek „Zadzwoń” na telefonie – zawsze pod ręką */
+  .callbar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s2);
+    padding: var(--s2) var(--s3) calc(var(--s2) + env(safe-area-inset-bottom));
+    background: rgb(255 255 255 / 0.96);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--line);
+  }
+  .callbar a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s2);
+    min-height: 3rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: var(--r2);
+  }
+  .callbar svg { width: 1.15rem; height: 1.15rem; }
+  .callbar__call { background: var(--blue); color: #fff; }
+  .callbar__call:hover { color: #fff; background: var(--blue-dark); }
+  .callbar__quote { border: 1.5px solid var(--line-strong); color: var(--blue); }
+  :global(body) { --callbar-h: calc(4rem + env(safe-area-inset-bottom)); }
+  @media (min-width: 960px) {
+    .callbar { display: none; }
+    :global(body) { --callbar-h: 0px; }
+  }
+</style>

@@ -1,0 +1,116 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '../styles/global.css';
+import { site, type Lang } from '../data/site';
+import { u, photoExists } from '../lib/url';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  path: string; // np. '' albo 'de/'
+}
+const { lang, title, description, path } = Astro.props;
+const canonical = new URL(u(path), Astro.site).href;
+const altPl = new URL(u(''), Astro.site).href;
+const altDe = new URL(u('de/'), Astro.site).href;
+const ogImage = photoExists('hero.jpg') ? new URL(u('zdjecia/hero.jpg'), Astro.site).href : undefined;
+
+const [hq, de] = site.offices;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'GeneralContractor',
+  name: site.name,
+  telephone: hq.phone,
+  email: hq.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: hq.street.replace('ul. ', ''),
+    postalCode: hq.postal,
+    addressLocality: hq.city,
+    addressCountry: 'PL',
+  },
+  areaServed: ['PL', 'DE', 'DK', 'NO'],
+  department: {
+    '@type': 'GeneralContractor',
+    name: de.company,
+    telephone: de.phone,
+    address: { '@type': 'PostalAddress', streetAddress: de.street, postalCode: de.postal, addressLocality: de.city, addressCountry: 'DE' },
+  },
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {site.demo && <meta name="robots" content="noindex, nofollow" />}
+    {site.demo && <meta name="googlebot" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="pl" href={altPl} />
+    <link rel="alternate" hreflang="de" href={altDe} />
+    <link rel="icon" href={u('favicon.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#1c4a87" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'pl_PL'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      // Spokojne pojawianie się sekcji
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const items = document.querySelectorAll<HTMLElement>('.reveal');
+      if (reduce || !('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-in'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-in');
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        );
+        items.forEach((el) => io.observe(el));
+      }
+
+      // Liczniki liczb
+      const counters = document.querySelectorAll<HTMLElement>('[data-count]');
+      const run = (el: HTMLElement) => {
+        const end = Number(el.dataset.count);
+        if (reduce) { el.textContent = String(end); return; }
+        const dur = 1400;
+        const t0 = performance.now();
+        const step = (t: number) => {
+          const p = Math.min(1, (t - t0) / dur);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = String(Math.round(end * eased));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+      if ('IntersectionObserver' in window) {
+        if (!reduce) counters.forEach((el) => { el.textContent = '0'; });
+        const co = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) { run(e.target as HTMLElement); co.unobserve(e.target); }
+          });
+        }, { threshold: 0.6 });
+        counters.forEach((el) => co.observe(el));
+      }
+    </script>
+  </body>
+</html>

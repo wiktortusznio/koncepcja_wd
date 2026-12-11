@@ -1,0 +1,48 @@
+---
+import { site } from '../data/site';
+---
+<section class="section audience" id="dla-kogo" aria-labelledby="aud-title" lang="pl">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="kicker"><span class="kicker__num">05</span>Dla kogo</p>
+      <h2 id="aud-title" class="h2">Pracujemy dla tych, którzy odpowiadają za zabytek</h2>
+    </header>
+    <ul class="aud">
+      {site.audiences.map((a, i) => (
+        <li class="aud__row reveal" style={`--d:${i * 0.06}s`}>
+          <h3 class="aud__title">{a.title}</h3>
+          <p class="aud__who">{a.who}</p>
+          <p class="aud__proof"><span>Np.</span> {a.proof}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .aud { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .aud__row {
+    display: grid;
+    gap: var(--s1);
+    padding: var(--s5) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .aud__title { font-size: clamp(1.375rem, 1.1rem + 1.1vw, 1.875rem); font-variation-settings: 'wdth' 90; color: var(--blue); }
+  .aud__who { font-weight: 600; }
+  .aud__proof { color: var(--ink-soft); font-size: 0.9375rem; }
+  .aud__proof span {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+  @media (min-width: 900px) {
+    .aud__row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1.4fr);
+      gap: var(--s6);
+      align-items: baseline;
+      padding: var(--s6) 0;
+    }
+  }
+</style>
